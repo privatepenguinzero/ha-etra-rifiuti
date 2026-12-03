@@ -1,0 +1,8 @@
+{
+  "name": "ETRA Raccolta differenziata",
+  "homeassistant": "2025.1.0",
+  "render_readme": true,
+  "country": [
+    "IT"
+  ]
+}

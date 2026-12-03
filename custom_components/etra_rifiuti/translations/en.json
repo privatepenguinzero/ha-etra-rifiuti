@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Municipality",
+        "description": "Pick the municipality served by ETRA.",
+        "data": {
+          "comune": "Municipality"
+        }
+      },
+      "indirizzo": {
+        "title": "Address in {comune}",
+        "description": "Pick the street and type the house number: in some streets the zone depends on it.",
+        "data": {
+          "via": "Street",
+          "civico": "House number",
+          "barrato": "Suffix (e.g. A)",
+          "utenza": "Customer type"
+        }
+      }
+    },
+    "error": {
+      "no_streets": "ETRA does not publish a per-street calendar for this municipality (PDF only).",
+      "no_calendar": "ETRA returned no collections for this address.",
+      "cannot_connect": "Cannot reach the ETRA website."
+    },
+    "abort": {
+      "already_configured": "This address is already configured.",
+      "cannot_connect": "Cannot reach the ETRA website."
+    }
+  },
+  "selector": {
+    "utenza": {
+      "options": {
+        "domestica": "Household",
+        "non_domestica": "Business"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "oggi": {
+        "name": "Collection today"
+      },
+      "domani": {
+        "name": "Collection tomorrow"
+      },
+      "prossima": {
+        "name": "Next collection"
+      }
+    },
+    "calendar": {
+      "calendario": {
+        "name": "Calendar"
+      }
+    }
+  }
+}

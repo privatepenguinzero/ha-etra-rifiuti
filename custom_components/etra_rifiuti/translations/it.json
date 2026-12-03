@@ -1,0 +1,58 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Comune",
+        "description": "Scegli il comune servito da ETRA.",
+        "data": {
+          "comune": "Comune"
+        }
+      },
+      "indirizzo": {
+        "title": "Indirizzo a {comune}",
+        "description": "Scegli la via e scrivi il numero civico: in alcune vie la zona cambia a seconda del civico.",
+        "data": {
+          "via": "Via",
+          "civico": "Numero civico",
+          "barrato": "Barrato (es. A)",
+          "utenza": "Tipo di utenza"
+        }
+      }
+    },
+    "error": {
+      "no_streets": "Per questo comune ETRA non pubblica il calendario per via (solo il PDF).",
+      "no_calendar": "ETRA non ha restituito raccolte per questo indirizzo.",
+      "cannot_connect": "Impossibile contattare il sito di ETRA."
+    },
+    "abort": {
+      "already_configured": "Questo indirizzo è già configurato.",
+      "cannot_connect": "Impossibile contattare il sito di ETRA."
+    }
+  },
+  "selector": {
+    "utenza": {
+      "options": {
+        "domestica": "Domestica (casa)",
+        "non_domestica": "Non domestica (impresa)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "oggi": {
+        "name": "Raccolta oggi"
+      },
+      "domani": {
+        "name": "Raccolta domani"
+      },
+      "prossima": {
+        "name": "Prossima raccolta"
+      }
+    },
+    "calendar": {
+      "calendario": {
+        "name": "Calendario"
+      }
+    }
+  }
+}
