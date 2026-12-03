@@ -34,6 +34,7 @@ async def async_setup_entry(
             DaySensor(coordinator, "oggi", 0),
             DaySensor(coordinator, "domani", 1),
             NextSensor(coordinator, "prossima"),
+            ZoneSensor(coordinator, "zona"),
         ]
     )
 
@@ -88,6 +89,7 @@ class DaySensor(_MidnightMixin, SensorEntity):
             "rifiuti": wastes,
             "icone": [icon_for(w) for w in wastes],
             "pubblicato": self._wastes is not None,
+            "zona": self.coordinator.data.zone,
         }
 
 
@@ -114,14 +116,42 @@ class NextSensor(_MidnightMixin, SensorEntity):
         nxt = self._next()
         return icon_for(nxt[1][0]) if nxt else NONE_ICON
 
+    def _week(self) -> list[dict]:
+        """The next 7 days, used by the dashboard card."""
+        today = dt_util.now().date()
+        sched = self.coordinator.data
+        out = []
+        for i in range(7):
+            day = today + timedelta(days=i)
+            out.append(
+                {
+                    "data": day.isoformat(),
+                    "rifiuti": sched.on(day),
+                    "pubblicato": sched.covers(day),
+                }
+            )
+        return out
+
     @property
     def extra_state_attributes(self) -> dict:
         nxt = self._next()
+        base = {"zona": self.coordinator.data.zone, "giorni": self._week()}
         if not nxt:
-            return {"rifiuti": [], "descrizione": None, "tra_giorni": None}
+            return {"rifiuti": [], "descrizione": None, "tra_giorni": None, **base}
         day, wastes = nxt
         return {
             "rifiuti": wastes,
             "descrizione": join(wastes),
             "tra_giorni": (day - dt_util.now().date()).days,
+            **base,
         }
+
+
+class ZoneSensor(EtraEntity, SensorEntity):
+    """Collection zone ETRA assigns to this address (e.g. A or B)."""
+
+    _attr_icon = "mdi:map-marker-radius-outline"
+
+    @property
+    def native_value(self) -> str | None:
+        return self.coordinator.data.zone

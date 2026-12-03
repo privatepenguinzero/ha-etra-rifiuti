@@ -47,6 +47,9 @@
       },
       "prossima": {
         "name": "Prossima raccolta"
+      },
+      "zona": {
+        "name": "Zona"
       }
     },
     "calendar": {

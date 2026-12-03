@@ -47,6 +47,12 @@ class Schedule:
         """True if the site has published the month of this day."""
         return (day.year, day.month) in self.months
 
+    @property
+    def zone(self) -> str | None:
+        """Most frequent zone letter in the published calendar (e.g. "B")."""
+        zones = [c.zone for c in self.collections if c.zone]
+        return max(set(zones), key=zones.count) if zones else None
+
     def on(self, day: date) -> list[str]:
         """Waste types collected on a day."""
         return [c.waste for c in self.collections if c.day == day]

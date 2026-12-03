@@ -42,9 +42,10 @@ website only offers a PDF, and setup will say so.
 
 | Entity | State | Attributes |
 | --- | --- | --- |
-| `sensor.…_collection_today` | `Umido`, `Umido e Secco`, `Niente`, or `Non ancora pubblicato` | `data`, `rifiuti` (list), `icone`, `pubblicato` |
+| `sensor.…_collection_today` | `Umido`, `Umido e Secco`, `Niente`, or `Non ancora pubblicato` | `data`, `rifiuti` (list), `icone`, `pubblicato`, `zona` |
 | `sensor.…_collection_tomorrow` | same, for tomorrow | same |
 | `sensor.…_next_collection` | date of the next collection | `rifiuti`, `descrizione`, `tra_giorni` |
+| `sensor.…_zone` | collection zone ETRA assigns to the address (e.g. `B`) | |
 | `calendar.…_calendar` | one all-day event per collection day | |
 
 The icon follows the first waste type (umido, secco, plastica, carta, vetro, verde).
@@ -52,6 +53,25 @@ The website shows the previous, current and next month; the next month usually
 appears near the end of the current one. Until then tomorrow's sensor reads
 `Non ancora pubblicato` on the last day of the month. The calendar is fetched every
 6 hours and stored locally, so a website outage does not blank the sensors.
+
+## Dashboard card
+
+The integration ships its own card, loaded automatically (no extra resource to add).
+In a dashboard: **Add card → ETRA Raccolta differenziata**, or in YAML:
+
+```yaml
+type: custom:etra-rifiuti-card
+entity: sensor.etra_via_roma_1_rubano_next_collection   # the "Next collection" sensor
+giorni: 3            # days to show, 2 to 7
+titolo: Raccolta differenziata   # optional, "" hides the header
+nascondi_vuoti: false            # true hides days without collection
+```
+
+Each material gets its own coloured icon (umido, secco, plastica, carta, vetro,
+verde, pannolini, indumenti, ingombranti); tomorrow is highlighted with a
+"put it out tonight" hint.
+
+![card](docs/card.png)
 
 ### Example: a reminder the evening before
 
@@ -77,8 +97,9 @@ repository come *repository personalizzato* di tipo *Integrazione*, poi
 **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → ETRA Raccolta
 differenziata**: si sceglie il comune, la via e il numero civico.
 
-Crea i sensori *Raccolta oggi*, *Raccolta domani*, *Prossima raccolta* e un
-calendario. Lo stato è il testo da mostrare (es. `Umido e Secco`, `Niente`); in
+Crea i sensori *Raccolta oggi*, *Raccolta domani*, *Prossima raccolta*, *Zona*
+(la zona di raccolta, es. B, come la indica ETRA per quel civico) e un calendario. Per la plancia c'è la scheda `custom:etra-rifiuti-card`
+(da 2 a 7 giorni, un'icona per materiale). Lo stato è il testo da mostrare (es. `Umido e Secco`, `Niente`); in
 `rifiuti` c'è l'elenco. Il rifiuto va esposto la sera prima.
 
 ## License
